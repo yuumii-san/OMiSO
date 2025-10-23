@@ -1,0 +1,28 @@
+setting:
+  target_dim: 2 # target dimensioanlity
+  target_dimension_str: ['1','2'] # index
+  num_pre_timestep: 1
+  search_space: 'single' # {'single', 'five'}
+  uStim_electrodes: [6,7,17,19,26,27,32,38,42,50,51,53,58,59,62,64,70,80,82,86] # 20 electrodes
+
+inputs_data:
+  train_data_path_base: '../output/cnn_training_data/'
+  train_data_filename: 'cnn_training_data_zs'
+
+stim_res_model:
+  stim_res_model_folder: '../model/cnnxlstm/'
+  stim_res_model_filename: 'cnn_lstm.pth'
+
+inverse_model:
+  batch_size: 20
+  lr: 0.001
+  total_training_episode: 10000
+  total_validation_episode: 100
+  early_stop_patience: 20
+  run_validation_everyXtrial: 100
+
+output:
+  inverse_model_path: '../model/mlp/'
+  inverse_model_filename: 'inverse_model'
+  result_summary_output_path: '../output/inversion/'
+  result_summary_output_filename: 'inversion_log_summary.json'

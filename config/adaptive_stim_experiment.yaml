@@ -1,0 +1,31 @@
+model:
+  model_path: '../model/mlp/'
+  model_filename: 'inverse_model'
+
+experiment:
+  target: [0, 0.2]
+  target_dimension: [1, 2]
+  bin_size_ms: 50
+  num_trials: 100
+  epsilon_init: 0.5
+  epsilon_floor: 0.1
+  gamma: 0.95
+  num_stim_elec: 20
+  num_pre_timestep: 1
+  online_model_update_frequency: 5
+  uStim_electrodes: [6,7,17,19,26,27,32,38,42,50,51,53,58,59,62,64,70,80,82,86] # 20 electrodes
+
+online_model_update:
+  reward_baseline: 0.5
+  num_epoch: 5
+  clip_val: 0.15
+  lr: 0.00002
+  weight_decay: 0.001
+  clip_output: 0.00001
+  save_model_checkpoint: True
+  save_log: False
+
+output:
+  save_performance_summary: True
+  path: '../figure/'
+  filename: 'performance_summary_test.png'

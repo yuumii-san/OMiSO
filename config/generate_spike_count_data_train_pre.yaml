@@ -1,0 +1,10 @@
+input:
+  filepath: '../data/fr/'
+
+spike_data_config:
+  num_noStim_trials: [580, 580, 580]
+  num_stim_trials: [0, 0, 0]
+  binsize: 50
+
+output:
+  filepath: '../output/binned_spike_cnt/'
